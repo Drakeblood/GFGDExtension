@@ -640,6 +640,9 @@ void GameConsole::_on_output(const String& text, int level)
 void GameConsole::_on_text_submitted(const String& text)
 {
 	submit(text);
+	// Enter in the bottom line runs the command and closes it. The full
+	// console stays open: it is for reading the output.
+	if (mode == MODE_BAR) { set_mode(MODE_CLOSED); }
 }
 
 void GameConsole::_on_text_changed(const String& text)

@@ -90,6 +90,13 @@ endif()
 
 target_link_libraries(${LIBNAME} PRIVATE godot-cpp)
 
+# Android devices with 16 KB memory pages cannot load a library aligned to 4 KB,
+# and Google Play stops accepting such updates on 1 February 2027. NDK 28 aligns
+# to 16 KB by itself; saying it here gives the same result with an older one.
+if(ANDROID)
+    target_link_options(${LIBNAME} PRIVATE "-Wl,-z,max-page-size=16384")
+endif()
+
 # godot-cpp only defines TOOLS_ENABLED from its SCons build (tools/godotcpp.py);
 # the CMake build leaves it out entirely. Without it an editor build compiles
 # away every #ifdef TOOLS_ENABLED block - that is the whole of src/editor,
